@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/USER/Downloads/gemini-code-1785296369612.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio TKJ - Zahra Mesicipa Nasution</title>
+    <link rel="stylesheet" href="./index_files/all.min.css">
+    <link href="./index_files/css2" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(23, 32, 54, 0.7);
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-color: #ffffff;
+            --text-secondary: #a0aec0;
+            --edit-bg: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dynamic Animated Background Gradients */
+        .bg-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+            animation: pulse 8s infinite alternate;
+            z-index: -1;
+        }
+
+        .glow-1 { top: 10%; left: 10%; }
+        .glow-2 { bottom: 10%; right: 10%; }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.2) translate(30px, -30px); }
+        }
+
+        /* Glassmorphism Card Container */
+        .portfolio-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Edit Overlay for Photo */
+        .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .avatar-wrapper:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        .upload-overlay i {
+            color: white;
+            font-size: 24px;
+        }
+
+        #imageUpload {
+            display: none;
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-cyan);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--accent-cyan);
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        /* Editable Controls */
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit {
+            background: var(--edit-bg);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-edit:hover {
+            background: #ff6b81;
+        }
+
+        [contenteditable="true"] {
+            outline: 2px dashed var(--accent-cyan);
+            border-radius: 4px;
+            padding: 2px 6px;
+        }
+
+        /* Contact & Social Links */
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-cyan);
+            padding-left: 10px;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-card i {
+            font-size: 1.8rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .social-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .social-title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .social-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Specific Brand Colors on Hover */
+        .social-card.instagram:hover i { color: #e1306c; }
+        .social-card.youtube:hover i { color: #ff0000; }
+        .social-card.whatsapp:hover i { color: #25d366; }
+        .social-card.email:hover i { color: #ea4335; }
+        .social-card.facebook:hover i { color: #1877f2; }
+        .social-card.tiktok:hover i { color: #00f2fe; }
+
+        @media (max-width: 600px) {
+            .portfolio-card {
+                padding: 25px;
+            }
+            .name {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="portfolio-card">
+        <div class="controls">
+            <button class="btn-edit" id="editBtn" onclick="toggleEditMode()">
+                <i class="fa-solid fa-pen-to-square"></i> <span id="btnText">Edit Konten</span>
+            </button>
+        </div>
+
+        <div class="profile-header">
+            <div class="avatar-wrapper">
+                <img src="blob:null/1da024db-1638-46e1-b5e3-9ccb5658ed65" alt="Foto Profile" id="profileImage" class="profile-img">
+                <label for="imageUpload" class="upload-overlay">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+                <input type="file" id="imageUpload" accept="image/*" onchange="loadProfileImage(event)">
+            </div>
+
+            <h1 class="name editable" id="userName">Zahra Mesicipa Nasution</h1>
+            <div class="badge editable" id="userRole">Siswa TKJ (Teknik Komputer &amp; Jaringan)</div>
+            <p class="bio editable" id="userBio">
+                Fokus pada keahlian Jaringan Komputer, Troubleshooting, Web Development dasar, dan Administrasi Server. Memiliki ketertarikan tinggi pada dunia teknologi dan media sosial.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Hubungi &amp; Ikuti Saya</h2>
+            <div class="links-grid">
+                
+                <a href="https://www.instagram.com/moonlitpagess_?igsh=aGVidGtuN3NqNW5p&amp;utm_source=qr" target="_blank" class="social-card instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    <div class="social-info">
+                        <span class="social-title">Instagram</span>
+                        <span class="social-value">@moonlitpagess_</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/@zahraaacipss" target="_blank" class="social-card youtube">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="social-info">
+                        <span class="social-title">YouTube</span>
+                        <span class="social-value">@zahraaacipss</span>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/6289653719351" target="_blank" class="social-card whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div class="social-info">
+                        <span class="social-title">WhatsApp / Phone</span>
+                        <span class="social-value">089653719351</span>
+                    </div>
+                </a>
+
+                <a href="mailto:cipsszahraaa@gmail.com" target="_blank" class="social-card email">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div class="social-info">
+                        <span class="social-title">Email</span>
+                        <span class="social-value">cipsszahraaa@gmail.com</span>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/17FQGN8unM/?mibextid=wwXIfr" target="_blank" class="social-card facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                    <div class="social-info">
+                        <span class="social-title">Facebook</span>
+                        <span class="social-value">Zahra Mesicipa</span>
+                    </div>
+                </a>
+
+                <a href="https://www.tiktok.com/@raazahrazahra" target="_blank" class="social-card tiktok">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <div class="social-info">
+                        <span class="social-title">TikTok</span>
+                        <span class="social-value">@raazahrazahra</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            const editables = document.querySelectorAll('.editable');
+            const btnText = document.getElementById('btnText');
+            const editBtn = document.getElementById('editBtn');
+
+            editables.forEach(element => {
+                element.contentEditable = isEditing;
+            });
+
+            if (isEditing) {
+                btnText.innerText = "Simpan Teks";
+                editBtn.style.background = "#2ed573";
+            } else {
+                btnText.innerText = "Edit Konten";
+                editBtn.style.background = "var(--edit-bg)";
+                alert("Perubahan teks telah disimpan secara lokal!");
+            }
+        }
+
+        function loadProfileImage(event) {
+            const image = document.getElementById('profileImage');
+            image.src = URL.createObjectURL(event.target.files[0]);
+        }
+    </script>
+
+</body></html>
